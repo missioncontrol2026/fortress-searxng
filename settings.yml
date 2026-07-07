@@ -1,0 +1,50 @@
+# SearXNG settings for Fortress Mission Control.
+# Only the pieces we need: JSON API, Google + Bing + DuckDuckGo, no limits.
+
+use_default_settings: true
+
+general:
+  instance_name: "Fortress Mission Control Search"
+  privacypolicy_url: false
+  donation_url: false
+  contact_url: false
+
+server:
+  # SECRET_KEY overridden by env var SEARXNG_SECRET at runtime; this is a placeholder.
+  secret_key: "replace-me-at-runtime"
+  base_url: false
+  image_proxy: false
+  http_protocol_version: "1.1"
+  method: "GET"
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "en-US"
+  formats:
+    - html
+    - json          # required for LibreChat Action
+    - csv
+    - rss
+
+engines:
+  - name: google
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: duckduckgo
+    disabled: false
+  - name: brave
+    disabled: false
+
+ui:
+  static_use_hash: true
+  default_locale: "en"
+
+# LibreChat calls us programmatically — don't fingerprint & block ourselves.
+outgoing:
+  request_timeout: 12.0
+  max_request_timeout: 20.0
+  pool_connections: 100
+  pool_maxsize: 20
+  enable_http2: true
